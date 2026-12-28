@@ -12,14 +12,14 @@ use crate::{ArtRef, Command, NowPlaying, PlayRequest, SourceError};
 pub const STATE_SCRIPT: &str = r#"
 if application "Spotify" is not running then return "notrunning"
 tell application "Spotify"
-    set st to player state as string
-    if st is "stopped" then return "stopped"
+    set playerState to player state as string
+    if playerState is "stopped" then return "stopped"
     set t to current track
     set art to ""
     try
         set art to artwork url of t
     end try
-    return st & tab & (name of t) & tab & (artist of t) & tab & (album of t) & tab & ((duration of t) as string) & tab & ((player position) as string) & tab & (id of t) & tab & ((sound volume) as string) & tab & art
+    return playerState & tab & (name of t) & tab & (artist of t) & tab & (album of t) & tab & ((duration of t) as string) & tab & ((player position) as string) & tab & (id of t) & tab & ((sound volume) as string) & tab & art
 end tell
 "#;
 

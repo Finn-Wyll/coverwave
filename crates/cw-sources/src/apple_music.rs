@@ -15,12 +15,12 @@ use std::path::PathBuf;
 pub const STATE_SCRIPT: &str = r#"
 if application "Music" is not running then return "notrunning"
 tell application "Music"
-    set st to player state as string
-    if st is "stopped" then return "stopped"
+    set playerState to player state as string
+    if playerState is "stopped" then return "stopped"
     set t to current track
     set d to duration of t
     set p to player position
-    return st & tab & (name of t) & tab & (artist of t) & tab & (album of t) & tab & (d as string) & tab & (p as string) & tab & (persistent ID of t) & tab & (sound volume as string) & tab & (genre of t)
+    return playerState & tab & (name of t) & tab & (artist of t) & tab & (album of t) & tab & (d as string) & tab & (p as string) & tab & (persistent ID of t) & tab & (sound volume as string) & tab & (genre of t)
 end tell
 "#;
 
